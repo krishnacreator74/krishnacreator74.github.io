@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Krishna Bharadwaj MS — Developer</title>
+<meta name="description" content="Information Science Engineering student building local AI systems, full-stack web apps, and desktop tools." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #08090c;
+    --bg-soft: #0e1014;
+    --surface: rgba(255, 255, 255, 0.03);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text: #e8eaed;
+    --muted: #9aa1ab;
+    --dim: #6b7280;
+    --accent: #6ee7d7;
+    --accent-2: #8b8cf0;
+    --radius: 14px;
+    --max: 1040px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* ambient glow */
+  .glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .glow::before,
+  .glow::after {
+    content: "";
+    position: absolute;
+    width: 46rem;
+    height: 46rem;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.16;
+  }
+  .glow::before {
+    background: var(--accent-2);
+    top: -22rem;
+    right: -14rem;
+  }
+  .glow::after {
+    background: var(--accent);
+    top: 34rem;
+    left: -22rem;
+    opacity: 0.1;
+  }
+
+  .wrap { position: relative; z-index: 1; }
+
+  .container {
+    width: 100%;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- nav ---------- */
+  header.nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(8, 9, 12, 0.72);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease;
+  }
+  header.nav.scrolled { border-bottom-color: var(--border); }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 62px;
+  }
+  .brand {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .brand span { color: var(--accent); }
+  .nav-links { display: flex; gap: 26px; align-items: center; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 400;
+    transition: color 0.2s ease;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a.cta {
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    padding: 7px 15px;
+    border-radius: 999px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .nav-links a.cta:hover { background: var(--surface); border-color: var(--text); }
+  @media (max-width: 620px) {
+    .nav-links a:not(.cta) { display: none; }
+  }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 110px 0 80px; }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 6px 13px;
+    border-radius: 999px;
+    margin-bottom: 30px;
+  }
+  .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 rgba(110, 231, 215, 0.5);
+    animation: pulse 2.4s infinite;
+  }
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(110, 231, 215, 0.45); }
+    70%  { box-shadow: 0 0 0 9px rgba(110, 231, 215, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(110, 231, 215, 0); }
+  }
+
+  h1.title {
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.06;
+    margin-bottom: 22px;
+  }
+  h1.title .fade {
+    background: linear-gradient(100deg, var(--text) 10%, var(--accent) 55%, var(--accent-2) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .lede {
+    font-size: clamp(1.02rem, 2.1vw, 1.16rem);
+    color: var(--muted);
+    max-width: 640px;
+    line-height: 1.7;
+  }
+  .lede strong { color: var(--text); font-weight: 500; }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 38px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 11px 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+  .btn:hover { transform: translateY(-1px); background: var(--surface); border-color: var(--text); }
+  .btn.primary {
+    background: var(--text);
+    color: #08090c;
+    border-color: var(--text);
+  }
+  .btn.primary:hover { background: #fff; }
+  .btn svg { width: 16px; height: 16px; }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin-top: 40px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12.5px;
+    color: var(--dim);
+  }
+
+  /* ---------- sections ---------- */
+  section { padding: 74px 0; }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 34px;
+  }
+  .section-head .idx {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12.5px;
+    color: var(--accent);
+  }
+  h2 {
+    font-size: 1.32rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  h2 .thin { color: var(--dim); font-weight: 400; }
+  .rule { flex: 1; height: 1px; background: var(--border); }
+
+  /* about */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 40px;
+  }
+  @media (max-width: 780px) { .about-grid { grid-template-columns: 1fr; gap: 30px; } }
+  .about-grid p { color: var(--muted); }
+  .about-grid p + p { margin-top: 16px; }
+  .about-grid p strong { color: var(--text); font-weight: 500; }
+
+  .facts { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .fact { background: var(--bg-soft); padding: 15px 18px; }
+  .fact .k {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--dim);
+    margin-bottom: 5px;
+  }
+  .fact .v { font-size: 14px; color: var(--text); }
+
+  /* experience */
+  .exp { display: flex; flex-direction: column; gap: 12px; }
+  .exp-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 24px 26px;
+    transition: border-color 0.25s ease, background 0.25s ease;
+  }
+  .exp-item:hover { border-color: var(--border-strong); background: rgba(255,255,255,0.045); }
+  .exp-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .exp-role { font-size: 15.5px; font-weight: 600; }
+  .exp-date {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--dim);
+    white-space: nowrap;
+  }
+  .exp-org { font-size: 13.5px; color: var(--accent); margin-bottom: 14px; }
+  .exp ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .exp li {
+    position: relative;
+    padding-left: 20px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .exp li::before {
+    content: "";
+    position: absolute;
+    left: 3px; top: 0.66em;
+    width: 5px; height: 1px;
+    background: var(--dim);
+  }
+
+  /* projects */
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+  }
+  .card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-3px);
+    background: rgba(255,255,255,0.05);
+  }
+  .card.feature {
+    grid-column: 1 / -1;
+    background: linear-gradient(140deg, rgba(139,140,240,0.09), rgba(110,231,215,0.05));
+    border-color: var(--border-strong);
+  }
+  .card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .card h3 { font-size: 15.5px; font-weight: 600; letter-spacing: -0.01em; }
+  .badge {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge.wip { color: var(--accent-2); }
+  .card .role {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11.5px;
+    color: var(--dim);
+    margin-bottom: 14px;
+  }
+  .card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+  .card li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .card li::before {
+    content: "";
+    position: absolute;
+    left: 2px; top: 0.68em;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--dim);
+  }
+  .stack {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+
+  /* skills */
+  .skills { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .skill-row {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 18px;
+    padding: 17px 22px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s ease;
+  }
+  .skill-row:last-child { border-bottom: none; }
+  .skill-row:hover { background: var(--surface); }
+  .skill-row .label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .skill-row .vals { font-size: 14px; color: var(--muted); }
+  @media (max-width: 620px) {
+    .skill-row { grid-template-columns: 1fr; gap: 7px; }
+  }
+
+  /* education + certs */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 44px;
+  }
+  @media (max-width: 780px) { .two-col { grid-template-columns: 1fr; gap: 34px; } }
+  .edu-item + .edu-item { margin-top: 24px; }
+  .edu-item .t { font-size: 15px; font-weight: 600; }
+  .edu-item .s { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
+  .edu-item .d { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--dim); margin-top: 4px; }
+  .certs { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+  .certs li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .certs li::before {
+    content: "›";
+    position: absolute;
+    left: 4px;
+    color: var(--accent);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  /* contact */
+  .contact {
+    border: 1px solid var(--border-strong);
+    border-radius: 20px;
+    background: radial-gradient(120% 160% at 0% 0%, rgba(139,140,240,0.13), transparent 55%), var(--bg-soft);
+    padding: 52px 44px;
+    text-align: center;
+  }
+  .contact h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); letter-spacing: -0.03em; margin-bottom: 14px; }
+  .contact p { color: var(--muted); max-width: 480px; margin: 0 auto 30px; }
+  .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+  footer {
+    padding: 40px 0 54px;
+    text-align: center;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--dim);
+  }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s cubic-bezier(0.2,0.7,0.3,1), transform 0.7s cubic-bezier(0.2,0.7,0.3,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .dot { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+<noscript>
+<style>
+  /* no JavaScript: show all content immediately */
+  .reveal { opacity: 1 !important; transform: none !important; }
+</style>
+</noscript>
+<style>
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<div class="wrap">
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">krishna<span>.</span>dev</a>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a class="cta" href="mailto:krishnabharadwajms@gmail.com">Get in touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="status reveal"><span class="dot"></span> Open to software engineering roles · 2026</div>
+      <h1 class="title reveal">Krishna Bharadwaj MS<br /><span class="fade">builds local AI &amp; full-stack software.</span></h1>
+      <p class="lede reveal">
+        Information Science Engineering student who ships <strong>local-first AI systems</strong>,
+        full-stack web apps, and cross-platform desktop tools — including an open-source
+        AI desktop assistant used by real early adopters.
+      </p>
+
+      <div class="hero-actions reveal">
+        <a class="btn primary" href="mailto:krishnabharadwajms@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg>
+          Email me
+        </a>
+        <a class="btn" href="https://github.com/krishnacreator714" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.45-1.19-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 2.5-.34c.85 0 1.71.12 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="#work">View work</a>
+      </div>
+
+      <div class="hero-meta reveal">
+        <span>📍 Bengaluru, India</span>
+        <span>🎓 B.E. Information Science, 2026</span>
+        <span>🐧 Arch / Linux</span>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="container">
+      <div class="section-head reveal">
+        <span class="idx">01</span>
+        <h2>About <span class="thin">/ the short version</span></h2>
+        <span class="rule"></span>
+      </div>
+      <div class="about-grid">
+        <div class="reveal">
+          <p>
+            I'm an Information Science Engineering student with hands-on experience building and shipping
+            <strong>local AI systems, full-stack web applications, mobile apps, and desktop tools</strong> —
+            including an open-source AI desktop application used by early adopters.
+          </p>
+          <p>
+            I've proven an ability to <strong>architect and lead end-to-end projects</strong> both independently
+            and in small teams, with a strong foundation in Python, AI/LLM integration, and modern development
+            workflows. My work centers on <strong>performance, privacy, and modular design</strong> — building
+            software that runs locally and respects the person using it.
+          </p>
+        </div>
+        <div class="facts reveal">
+          <div class="fact"><div class="k">Focus</div><div class="v">Local-first AI &amp; full-stack engineering</div></div>
+          <div class="fact"><div class="k">Currently</div><div class="v">Leading Sentinel 2.0 (cross-platform AI assistant)</div></div>
+          <div class="fact"><div class="k">Strongest in</div><div class="v">Python · FastAPI · React · LLM integration</div></div>
+          <div class="fact"><div class="k">Also</div><div class="v">Freelance delivery · team coordination · docs</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="container">
+      <div class="section-head reveal">
+        <span class="idx">02</span>
+        <h2>Experience</h2>
+        <span class="rule"></span>
+      </div>
+      <div class="exp">
+        <div class="exp-item reveal">
+          <div class="exp-top">
+            <span class="exp-role">Intern — Software Development</span>
+            <span class="exp-date">Jan 2026 — Apr 2026</span>
+          </div>
+          <div class="exp-org">Bharat Electronics Limited (BEL)</div>
+          <ul>
+            <li>Completed a 3-month internship gaining industry exposure to software development and technical workflows.</li>
+            <li>Took initiative in organizing the intern team — created repositories, distributed tasks, and supported members through the project lifecycle.</li>
+            <li>Strengthened practical skills in software systems, debugging, technical documentation, and collaborative development.</li>
+          </ul>
+        </div>
+        <div class="exp-item reveal">
+          <div class="exp-top">
+            <span class="exp-role">Freelance Web Developer</span>
+            <span class="exp-date">Independent</span>
+          </div>
+          <div class="exp-org">Client project · delivered</div>
+          <ul>
+            <li>Delivered and sold a complete freelance web project for ₹25,000, independently managing client communication, requirement analysis, and final delivery.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work" class="container">
+      <div class="section-head reveal">
+        <span class="idx">03</span>
+        <h2>Selected Work</h2>
+        <span class="rule"></span>
+      </div>
+      <div class="projects">
+
+        <article class="card feature reveal">
+          <div class="card-head">
+            <h3>Sentinel 2.0 — Cross-Platform AI Desktop Assistant</h3>
+            <span class="badge wip">In progress · v0.3</span>
+          </div>
+          <div class="role">Project Lead &amp; Backend Developer · Team of 3</div>
+          <ul>
+            <li>Conceived and defined the architecture and full product roadmap for a privacy-first, local AI desktop assistant for developers and power users.</li>
+            <li>Led backend development with FastAPI — LLM integration, session management, SQLite persistence, and a streaming-first API design.</li>
+            <li>Architected for cross-platform support (Linux &amp; Windows), transitioning from the Windows-only Sentinel 1.0 prototype.</li>
+            <li>Shipped v0.1–v0.3: chat UI, streaming responses, SQLite history, keyboard shortcuts, system tray, markdown rendering, hot model switching.</li>
+            <li>Established team workflows: feature branching, PR reviews, issue tracking, versioned releases.</li>
+          </ul>
+          <div class="stack">
+            <span class="chip">Electron</span><span class="chip">React</span><span class="chip">FastAPI</span><span class="chip">LM Studio</span>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-head">
+            <h3>Sentinel 1.0 — Local AI Assistant</h3>
+            <span class="badge">Shipped</span>
+          </div>
+          <div class="role">Solo build · open source</div>
+          <ul>
+            <li>Fully local desktop assistant: wake-word detection, Whisper speech-to-text, local LLM via LM Studio, and a glowing PyQt6 orb HUD.</li>
+            <li>Modular pipeline with direct command routing to cut LLM call overhead and improve response latency.</li>
+            <li>Persistent memory, web search, autonomous tool-calling, and a plugin architecture.</li>
+            <li>Note-taking plugin with two-layer dedup (exact hash + fuzzy Jaccard) for accurate real-time lecture transcription.</li>
+          </ul>
+          <div class="stack">
+            <span class="chip">Python</span><span class="chip">PyQt6</span><span class="chip">Whisper</span><span class="chip">LM Studio</span>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-head">
+            <h3>AI-Apply — Job Application Assistant</h3>
+            <span class="badge">Open source</span>
+          </div>
+          <div class="role">Solo build</div>
+          <ul>
+            <li>Provider-agnostic desktop app that generates tailored resumes, cover letters, and application answers from job descriptions.</li>
+            <li>Flexible AI backend: LM Studio, Ollama, Gemini, OpenAI, and OpenAI-compatible endpoints — switchable without changing app logic.</li>
+            <li>Guided first-run onboarding plus fuzzy-matching dedup for clean resume re-imports.</li>
+            <li>Fixed a production packaging bug causing blank-screen failures and optimized long-context chat grounding.</li>
+          </ul>
+          <div class="stack">
+            <span class="chip">Python</span><span class="chip">React</span><span class="chip">Ollama</span><span class="chip">Gemini API</span>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-head">
+            <h3>LAN Messenger</h3>
+            <span class="badge">Shipped</span>
+          </div>
+          <div class="role">Full-stack</div>
+          <ul>
+            <li>Real-time LAN chat with room-based messaging, audio messages, and live delivery over Socket.io.</li>
+            <li>Fixed duplicate message rendering, real-time join delivery, and a silent Mongoose schema bug dropping a required sender field.</li>
+          </ul>
+          <div class="stack">
+            <span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">Socket.io</span><span class="chip">MongoDB</span>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-head">
+            <h3>Mobile Attendance App with Chatbot</h3>
+            <span class="badge">Shipped</span>
+          </div>
+          <div class="role">Mobile · Flutter</div>
+          <ul>
+            <li>Mobile app for efficient student attendance tracking.</li>
+            <li>Integrated a chatbot assistant that retrieves individual records via natural-language queries.</li>
+          </ul>
+          <div class="stack">
+            <span class="chip">Flutter</span><span class="chip">Dart</span>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-head">
+            <h3>Machine Learning Models</h3>
+            <span class="badge">Coursework</span>
+          </div>
+          <div class="role">Data &amp; ML</div>
+          <ul>
+            <li>Predictive models for weather-pattern forecasting and fish-species classification with high accuracy.</li>
+            <li>Applied preprocessing, feature engineering, and model evaluation on structured datasets.</li>
+          </ul>
+          <div class="stack">
+            <span class="chip">Python</span><span class="chip">NumPy</span><span class="chip">Pandas</span><span class="chip">Scikit-learn</span>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-head">
+            <h3>Restaurant Landing Page</h3>
+            <span class="badge">Frontend</span>
+          </div>
+          <div class="role">Scroll animation</div>
+          <ul>
+            <li>Interactive animated site with image-based scroll effects, modern UI transitions, and responsive design.</li>
+          </ul>
+          <div class="stack">
+            <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-head">
+            <h3>2D Game</h3>
+            <span class="badge">Game dev</span>
+          </div>
+          <div class="role">Godot Engine</div>
+          <ul>
+            <li>Designed and built a 2D game with custom mechanics, animations, and player interactions.</li>
+          </ul>
+          <div class="stack">
+            <span class="chip">GDScript</span><span class="chip">Godot</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="container">
+      <div class="section-head reveal">
+        <span class="idx">04</span>
+        <h2>Skills</h2>
+        <span class="rule"></span>
+      </div>
+      <div class="skills reveal">
+        <div class="skill-row"><div class="label">Languages</div><div class="vals">Python, Dart, JavaScript, C, Java, GDScript</div></div>
+        <div class="skill-row"><div class="label">Frameworks</div><div class="vals">FastAPI, React, Flutter, Electron, Node.js, Express, PyQt6</div></div>
+        <div class="skill-row"><div class="label">AI &amp; ML</div><div class="vals">LM Studio, Ollama, Whisper STT, Piper TTS, Gemini API, OpenAI API, NumPy, Pandas, Scikit-learn</div></div>
+        <div class="skill-row"><div class="label">Databases</div><div class="vals">SQLite, MongoDB, Qdrant (planned)</div></div>
+        <div class="skill-row"><div class="label">Tools &amp; Platforms</div><div class="vals">Git, GitHub, Socket.io, Godot Engine, Linux (EndeavourOS / Arch), Windows 11</div></div>
+        <div class="skill-row"><div class="label">Core Areas</div><div class="vals">AI Assistants, Local LLM Integration, Full-Stack Web, Desktop Apps, Game Dev, Data Analysis</div></div>
+        <div class="skill-row"><div class="label">Soft Skills</div><div class="vals">Project Leadership, Team Coordination, Client Communication, Technical Documentation</div></div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="container">
+      <div class="section-head reveal">
+        <span class="idx">05</span>
+        <h2>Education <span class="thin">&amp; Certifications</span></h2>
+        <span class="rule"></span>
+      </div>
+      <div class="two-col">
+        <div class="reveal">
+          <div class="edu-item">
+            <div class="t">B.E. — Information Science &amp; Engineering</div>
+            <div class="s">Atria Institute of Technology, Bengaluru</div>
+            <div class="d">2022 — 2026</div>
+          </div>
+          <div class="edu-item">
+            <div class="t">Pre-University — PCMB Stream</div>
+            <div class="s">Sheshadripuram Composite College, Bengaluru</div>
+          </div>
+        </div>
+        <ul class="certs reveal">
+          <li>Introduction to Cyber Operations — Springboard</li>
+          <li>Introduction to Cloud Computing — Springboard</li>
+          <li>Computer Network &amp; Internet Security — Springboard</li>
+          <li>Artificial Intelligence — Springboard</li>
+          <li>Database Management System — Science Graduates — Springboard</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="container">
+      <div class="contact reveal">
+        <h2>Let's build something.</h2>
+        <p>I'm currently open to software engineering roles and interesting freelance work. The fastest way to reach me is email.</p>
+        <div class="contact-actions">
+          <a class="btn primary" href="mailto:krishnabharadwajms@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg>
+            krishnabharadwajms@gmail.com
+          </a>
+          <a class="btn" href="https://github.com/krishnacreator714" target="_blank" rel="noopener">github.com/krishnacreator714</a>
+          <a class="btn" href="tel:+919901800974">+91 99018 00974</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="container">
+      © <span id="year"></span> Krishna Bharadwaj MS · Bengaluru, India
+    </footer>
+  </main>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const nav = document.getElementById("nav");
+  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+  document.querySelectorAll(".reveal").forEach((el, i) => {
+    el.style.transitionDelay = Math.min(i % 4 * 60, 240) + "ms";
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
