@@ -382,6 +382,15 @@
     border-radius: 6px;
   }
 
+  .card-link {
+    margin-top: 16px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .card-link:hover { text-decoration: underline; }
+
   /* skills */
   .skills { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
   .skill-row {
@@ -496,7 +505,7 @@
       <p class="lede reveal">
         Information Science &amp; Engineering graduate who ships <strong>LLM-powered applications</strong>,
         full-stack web apps, and cross-platform desktop tools with Python, FastAPI, React, and Electron —
-        including an open-source AI job-application assistant.
+        including a published open-source VS Code extension.
       </p>
 
       <div class="hero-actions reveal">
@@ -530,7 +539,7 @@
           <p>
             I'm an Information Science &amp; Engineering graduate (B.E., 2026) who builds and ships
             <strong>LLM-powered applications, full-stack web apps, and desktop tools</strong> —
-            including an open-source AI job-application assistant and a 3-person AI desktop product.
+            including a 3-person AI desktop product, an open-source AI job-application assistant, and a published VS Code extension.
           </p>
           <p>
             I've <strong>architected and led end-to-end projects</strong> both independently
@@ -593,28 +602,25 @@
 
         <article class="card feature reveal">
           <div class="card-head">
-            <h3>BackseatCoders | Open-Source VS Code Extension</h3>
-            <span class="badge">Open source · v0.1.0</span>
+            <h3>BackseatCoders — VS Code Extension</h3>
+            <span class="badge">Live · v0.1.0 · Open source</span>
           </div>
-          <div class="role">Creator &amp; Developer</div>
+          <div class="role">Creator &amp; Developer · Published on the VS Code Marketplace</div>
           <ul>
-            <li>Developed a VS Code extension that integrates locally hosted LLMs to generate AI-powered code reactions through multiple unique personas.</li>
-            <li>Integrated LM Studio and Ollama with automatic model discovery and configurable provider settings.</li>
-            <li>Packaged and submitted the extension to the Visual Studio Code Marketplace.</li>
+            <li>Turns the editor into a Twitch-style chat: on every file save, randomized AI personalities with distinct prompts react to your code, driven by the VS Code Extension API.</li>
+            <li>Runs fully local through LM Studio and Ollama via OpenAI-compatible chat completion APIs, with no cloud subscriptions or API keys.</li>
+            <li>REST-based model discovery plus persisted provider, endpoint, and model settings.</li>
+            <li>esbuild production bundling, TypeScript type checking, ESLint, and VSIX packaging for release.</li>
           </ul>
           <div class="stack">
-            <span class="chip">TypeScript</span>
-            <span class="chip">Node.js</span>
-            <span class="chip">VS Code API</span>
-            <span class="chip">esbuild</span>
-            <span class="chip">LM Studio</span>
-            <span class="chip">Ollama</span>
-            <span class="chip">REST API</span>
+            <span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">VS Code API</span><span class="chip">LM Studio</span><span class="chip">Ollama</span><span class="chip">esbuild</span>
           </div>
+          <a class="card-link" href="https://marketplace.visualstudio.com/items?itemName=krishnacreator74.backseatcoders" target="_blank" rel="noopener">View on VS Code Marketplace →</a>
         </article>
-        <article class="card feature reveal">
+
+        <article class="card reveal">
           <div class="card-head">
-            <h3>Sentinel 2.0 — Cross-Platform IDE</h3>
+            <h3>Sentinel 2.0 — Cross-Platform AI Desktop Assistant</h3>
             <span class="badge wip">In progress · v0.3</span>
           </div>
           <div class="role">Project Lead &amp; Backend Developer · Team of 3</div>
@@ -748,8 +754,8 @@
         <span class="rule"></span>
       </div>
       <div class="skills reveal">
-        <div class="skill-row"><div class="label">Languages</div><div class="vals">Python, JavaScript, Java, C, Dart, GDScript</div></div>
-        <div class="skill-row"><div class="label">Backend &amp; APIs</div><div class="vals">FastAPI, Node.js, Express, Socket.io, streaming APIs, session management</div></div>
+        <div class="skill-row"><div class="label">Languages</div><div class="vals">Python, TypeScript, JavaScript, Java, C, Dart, GDScript</div></div>
+        <div class="skill-row"><div class="label">Backend &amp; APIs</div><div class="vals">FastAPI, Node.js, Express, Socket.io, VS Code Extension API, streaming APIs, session management</div></div>
         <div class="skill-row"><div class="label">Frontend &amp; Desktop</div><div class="vals">React, Electron, Flutter, PyQt6</div></div>
         <div class="skill-row"><div class="label">AI &amp; LLM</div><div class="vals">LLM integration, LM Studio, Ollama, Gemini API, OpenAI API, Whisper (speech-to-text), Piper (text-to-speech), NumPy, Pandas, Scikit-learn</div></div>
         <div class="skill-row"><div class="label">Databases</div><div class="vals">SQL, SQLite, MongoDB</div></div>
